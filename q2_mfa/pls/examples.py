@@ -132,14 +132,13 @@ def select_features_block_splsda_nutrimouse(use):
 
 
 def fit_block_splsda_nutrimouse(use):
-    """Fits nutrimouse DIABLO with the independent R fixtures' settings."""
+    """Fits DIABLO on the filtered Nutrimouse sample set."""
     use.comment(
-        "Fit the nutrimouse diet outcome using the gene and lipid blocks bundled "
-        "with mixOmics. Illustrative prebuilt artifacts supply two components "
-        "(weighted BER, max.dist) and keepX counts of 5,5 for gene and 9,5 for "
-        "lipid. Use the gene/lipid association matrix with integration weight "
-        "0.9 and evaluate with 5-fold cross-validation and 10 repeats. Increase "
-        "the number of folds and repeats for a real analysis."
+        "Fit the Nutrimouse diet outcome using the mixOmics gene and lipid blocks "
+        "for 34 mice with diet group sizes of 8, 8, 6, 6, and 6. "
+        "Illustrative artifacts supply two components (weighted BER, max.dist) and "
+        "keepX counts of 5,5 for gene and 9,5 for lipid. Use a gene/lipid association "
+        "weight of 0.9 and evaluate with five repeats of five-fold cross-validation."
     )
     use.comment("DOI: https://doi.org/10.1002/hep.21510")
     tables = use.init_artifact_collection(
@@ -170,12 +169,12 @@ def fit_block_splsda_nutrimouse(use):
             near_zero_var=False,
             validation="Mfold",
             folds=5,
-            nrepeat=10,
+            nrepeat=5,
             signif_threshold=0.01,
             distance="max.dist",
             measure="BER",
             weighted=True,
-            seed=42,
+            seed=1,
             threads=1,
         ),
         use.UsageOutputNames(pls_results="fit_nutrimouse"),
