@@ -1,0 +1,23 @@
+# Reference values generated independently in R with mixOmics 6.34.0.
+# Data: filtered nutrimouse dataset bundled with mixOmics; outcome: diet.
+# Dropped the last two mice in each of lin, ref, and sun in dataset order
+# (sample IDs 37, 39, 27, 33, 34, 40) from both blocks and the diet labels.
+# Retained 34 mice: coc = 8, fish = 8, lin = 6, ref = 6, sun = 6.
+# Model: ncomp = 2; keepX = list(gene = c(5, 5), lipid = c(9, 5)).
+# Design: gene-lipid = lipid-gene = 0.9; diagonal = 0; links to Y = 1.
+# scale = TRUE; tol = 1e-6; max.iter = 100; near.zero.var = FALSE.
+# Seed: 1. perf: Mfold, folds = 5, nrepeat = 5, dist = all, auc = TRUE.
+# perf: signif.threshold = 0.01; BiocParallel::SerialParam().
+# Source: perf$auc (mixOmics-returned AUC summaries, not held-out CV ROC coordinates)
+# Reshaped only in R to fit output columns, with one-based row IDs.
+id	component	contrast	auc	p_value
+1	1	coc vs Other(s)	0.95021	0.0049941186
+2	1	fish vs Other(s)	0.736238	0.196101152
+3	1	lin vs Other(s)	0.701838	0.28329798
+4	1	ref vs Other(s)	0.578484	0.5572468
+5	1	sun vs Other(s)	0.629776	0.520726582
+6	2	coc vs Other(s)	0.981532	0.0004770334
+7	2	fish vs Other(s)	0.886548	0.010378008
+8	2	lin vs Other(s)	0.809922	0.06178678
+9	2	ref vs Other(s)	0.70274	0.246478
+10	2	sun vs Other(s)	0.969146	0.00274693
