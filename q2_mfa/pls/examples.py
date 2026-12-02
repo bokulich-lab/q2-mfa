@@ -76,6 +76,7 @@ def select_features_block_splsda_nutrimouse(use):
         "Use the mixOmics Nutrimouse gene and lipid blocks for 34 mice with diet "
         "group sizes of 8, 8, 6, 6, and 6. Tune feature counts using five repeats "
         "of five-fold cross-validation and a gene/lipid association weight of 0.9. "
+        "Test 5, 10, and 15 genes and 10 and 15 lipids. "
         "An illustrative prebuilt component-selection artifact supplies two "
         "components for weighted BER."
     )
@@ -96,7 +97,7 @@ def select_features_block_splsda_nutrimouse(use):
         use.UsageInputs(
             tables=tables,
             y=diet,
-            keepx={"gene": "5,10,15", "lipid": "5,10,15"},
+            keepx={"gene": "5,10,15", "lipid": "10,15"},
             tuned_ncomp=tuned_ncomp,
             design_matrix=design_matrix,
             folds=5,
