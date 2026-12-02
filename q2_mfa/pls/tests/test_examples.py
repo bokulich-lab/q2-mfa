@@ -200,9 +200,9 @@ class TestUsageExamples(TestPluginBase):
         )
 
     def test_fit_block_splsda_nutrimouse(self):
-        """Compares every output of the filtered Nutrimouse fit with R fixtures."""
+        """Compares the filtered Nutrimouse fit with R fixtures and checks the report."""
         use = ExecutionUsage()
-        action = self.plugin.methods["fit_block_splsda"]
+        action = self.plugin.pipelines["fit_block_splsda"]
         action.examples["nutrimouse"](use)
         outputs = use.render()
 
@@ -215,3 +215,19 @@ class TestUsageExamples(TestPluginBase):
                 assert_frame_equal(
                     observed, expected, check_dtype=False, rtol=1e-8, atol=1e-10
                 )
+
+        report = outputs["fit_nutrimouse_plots"].execute()
+        with (report._archiver.data_dir / "subfigures" / "index.json").open() as fh:
+            report_index = json.load(fh)
+        self.assertEqual(
+            list(report_index), ["Sample scores", "Feature correlations", "Tables"]
+        )
+        self.assertEqual(
+            list(report_index["Sample scores"]["children"]),
+            [
+                "block: gene",
+                "block: lipid",
+                "method: average",
+                "method: weighted_average",
+            ],
+        )
