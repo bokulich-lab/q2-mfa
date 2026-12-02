@@ -1,9 +1,12 @@
 # Reference values generated independently in R with mixOmics 6.34.0.
-# Data: the nutrimouse dataset bundled with mixOmics; outcome: diet.
+# Data: filtered nutrimouse dataset bundled with mixOmics; outcome: diet.
+# Dropped the last two mice in each of lin, ref, and sun in dataset order
+# (sample IDs 37, 39, 27, 33, 34, 40) from both blocks and the diet labels.
+# Retained 34 mice: coc = 8, fish = 8, lin = 6, ref = 6, sun = 6.
 # Model: ncomp = 2; keepX = list(gene = c(5, 5), lipid = c(9, 5)).
 # Design: gene-lipid = lipid-gene = 0.9; diagonal = 0; links to Y = 1.
 # scale = TRUE; tol = 1e-6; max.iter = 100; near.zero.var = FALSE.
-# Seed: 42. perf: Mfold, folds = 5, nrepeat = 10, dist = all, auc = TRUE.
+# Seed: 1. perf: Mfold, folds = 5, nrepeat = 5, dist = all, auc = TRUE.
 # perf: signif.threshold = 0.01; BiocParallel::SerialParam().
 # Source: model$loadings
 # Reshaped only in R to fit output columns, with one-based row IDs.
@@ -13,7 +16,7 @@ id	feature	block	comp1	comp2
 3	ACAT2	gene	0	0
 4	ACBP	gene	0	0
 5	ACC1	gene	0	0
-6	ACC2	gene	0	0
+6	ACC2	gene	0	-0.596326123463051
 7	ACOTH	gene	0	0
 8	ADISP	gene	0	0
 9	ADSS1	gene	0	0
@@ -38,25 +41,25 @@ id	feature	block	comp1	comp2
 28	CYP27b1	gene	0	0
 29	CYP2b10	gene	0	0
 30	CYP2b13	gene	0	0
-31	CYP2c29	gene	0	0
-32	CYP3A11	gene	0	0.707579697148478
+31	CYP2c29	gene	-0.550057685764156	0
+32	CYP3A11	gene	-0.335385032648624	0
 33	CYP4A10	gene	0	0
 34	CYP4A14	gene	0	0
 35	CYP7a	gene	0	0
 36	CYP8b1	gene	0	0
 37	FAS	gene	0	0
-38	FAT	gene	0	-0.0496890652112114
+38	FAT	gene	0	-0.110011757483593
 39	FDFT	gene	0	0
 40	FXR	gene	0	0
 41	G6PDH	gene	0	0
-42	G6Pase	gene	0	0
+42	G6Pase	gene	-0.737093702585992	0
 43	GK	gene	0	0
 44	GS	gene	0	0
-45	GSTa	gene	0.0738758596690764	0
-46	GSTmu	gene	0	0
-47	GSTpi2	gene	0	0.700282250608769
+45	GSTa	gene	0	0
+46	GSTmu	gene	-0.168154788317332	0
+47	GSTpi2	gene	0	0.0755796542652112
 48	HMGCoAred	gene	0	0
-49	HPNCL	gene	0.650352989250417	0
+49	HPNCL	gene	-0.115629853329872	0
 50	IL.2	gene	0	0
 51	L.FABP	gene	0	0
 52	LCE	gene	0	0
@@ -65,9 +68,9 @@ id	feature	block	comp1	comp2
 55	LPL	gene	0	0
 56	LXRa	gene	0	0
 57	LXRb	gene	0	0
-58	Lpin	gene	0.390724399771934	0
-59	Lpin1	gene	0.325213183694388	0
-60	Lpin2	gene	0.559601800663136	0
+58	Lpin	gene	0	0
+59	Lpin1	gene	0	0
+60	Lpin2	gene	0	0
 61	Lpin3	gene	0	0
 62	M.CPT1	gene	0	0
 63	MCAD	gene	0	0
@@ -78,7 +81,7 @@ id	feature	block	comp1	comp2
 68	MTHFR	gene	0	0
 69	NGFiB	gene	0	0
 70	NURR1	gene	0	0
-71	Ntcp	gene	0	-0.0740028735779892
+71	Ntcp	gene	0	0
 72	OCTN2	gene	0	0
 73	PAL	gene	0	0
 74	PDK4	gene	0	0
@@ -100,7 +103,7 @@ id	feature	block	comp1	comp2
 90	SHP1	gene	0	0
 91	SIAT4c	gene	0	0
 92	SPI1.1	gene	0	0
-93	SR.BI	gene	0	-0.0314692415895373
+93	SR.BI	gene	0	-0.431221538590688
 94	THB	gene	0	0
 95	THIOL	gene	0	0
 96	TRa	gene	0	0
@@ -115,7 +118,7 @@ id	feature	block	comp1	comp2
 105	ap2	gene	0	0
 106	apoA.I	gene	0	0
 107	apoB	gene	0	0
-108	apoC3	gene	0	0
+108	apoC3	gene	0	-0.663798364119355
 109	apoE	gene	0	0
 110	c.fos	gene	0	0
 111	cHMGCoAS	gene	0	0
@@ -128,29 +131,29 @@ id	feature	block	comp1	comp2
 118	i.NOS	gene	0	0
 119	mABC1	gene	0	0
 120	mHMGCoAS	gene	0	0
-121	C14.0	lipid	0	-0.0910554201161081
-122	C16.0	lipid	0.0917598653699613	0
+121	C14.0	lipid	0	-0.417164985206655
+122	C16.0	lipid	-0.0702103833430114	0
 123	C18.0	lipid	0	0
-124	C16.1n.9	lipid	0	0
-125	C16.1n.7	lipid	0.0664113587879887	-0.0660470706419761
-126	C18.1n.9	lipid	0	-0.214153488335275
-127	C18.1n.7	lipid	0.0362310373843156	-0.371364113379423
+124	C16.1n.9	lipid	0	-0.180049901794102
+125	C16.1n.7	lipid	0	-0.422538357658836
+126	C18.1n.9	lipid	0	-0.457121627910411
+127	C18.1n.7	lipid	0	-0.637225675553782
 128	C20.1n.9	lipid	0	0
-129	C20.3n.9	lipid	0.164244969344903	0
-130	C18.2n.6	lipid	-0.50360307590293	0
+129	C20.3n.9	lipid	0	0
+130	C18.2n.6	lipid	0	0
 131	C18.3n.6	lipid	0	0
-132	C20.2n.6	lipid	-0.566261190555421	0
-133	C20.3n.6	lipid	0	0
-134	C20.4n.6	lipid	-0.0902282209815084	0
-135	C22.4n.6	lipid	-0.53552284283195	0
-136	C22.5n.6	lipid	-0.299477744518237	0
+132	C20.2n.6	lipid	0.363789841930403	0
+133	C20.3n.6	lipid	0.00124013992987825	0
+134	C20.4n.6	lipid	0.275310338038799	0
+135	C22.4n.6	lipid	0.490804586063731	0
+136	C22.5n.6	lipid	0.382158695085404	0
 137	C18.3n.3	lipid	0	0
 138	C20.3n.3	lipid	0	0
-139	C20.5n.3	lipid	0	0
-140	C22.5n.3	lipid	0	0
-141	C22.6n.3	lipid	0	0.896422709247619
-142	coc	Y	0.534372781307396	-0.682971926670755
-143	fish	Y	0.116077886415563	0.684534866371243
-144	lin	Y	0.201449753864361	0.207550298159808
-145	ref	Y	-0.0402544191386596	-0.10138922952344
-146	sun	Y	-0.811646002448661	-0.107724008336856
+139	C20.5n.3	lipid	-0.317368494348467	0
+140	C22.5n.3	lipid	-0.337957262580198	0
+141	C22.6n.3	lipid	-0.430183507743746	0
+142	coc	Y	0.0371642577681036	-0.866657572265203
+143	fish	Y	-0.522826657423734	0.262243948621396
+144	lin	Y	-0.391947230393228	0.246416311844176
+145	ref	Y	0.204429717320977	0.0934204578539652
+146	sun	Y	0.727912744423955	0.332692625644623
