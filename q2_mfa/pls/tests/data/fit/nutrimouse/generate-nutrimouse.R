@@ -7,14 +7,13 @@ invisible(Sys.setlocale("LC_COLLATE", "C"))
 script <- sub("^--file=", "", grep("^--file=", commandArgs(), value = TRUE))
 output_dir <- dirname(normalizePath(script))
 data(nutrimouse)
-excluded <- vapply(c("lin", "ref", "sun"), function(diet) {
-    tail(which(nutrimouse$diet == diet), 2L)
-}, integer(2))
+excluded <- c("37", "39", "27", "33", "34", "40")
 sample_ids <- rownames(nutrimouse$gene)
-retained <- sample_ids[-excluded]
+keep <- !(sample_ids %in% excluded)
+retained <- sample_ids[keep]
 blocks <- list(gene = nutrimouse$gene[retained, , drop = FALSE],
                lipid = nutrimouse$lipid[retained, , drop = FALSE])
-diet <- nutrimouse$diet[-excluded]
+diet <- nutrimouse$diet[keep]
 design <- matrix(c(0, 0.9, 0.9, 0), 2, dimnames = list(names(blocks), names(blocks)))
 set.seed(1)
 model <- block.splsda(
@@ -37,7 +36,7 @@ write_fixture <- function(name, table, source) {
                packageVersion("mixOmics"), "."),
         "# Data: filtered nutrimouse dataset bundled with mixOmics; outcome: diet.",
         "# Dropped the last two mice in each of lin, ref, and sun in dataset order",
-        paste0("# (sample IDs ", paste(sample_ids[excluded], collapse = ", "),
+        paste0("# (sample IDs ", paste(excluded, collapse = ", "),
                ") from both blocks and the diet labels."),
         "# Retained 34 mice: coc = 8, fish = 8, lin = 6, ref = 6, sun = 6.",
         "# Model: ncomp = 2; keepX = list(gene = c(5, 5), lipid = c(9, 5)).",
