@@ -19,32 +19,41 @@ from q2_mfa.pls.types import AssociationMatrix, PLSComponentSelection
 base = importr("base")
 mixomics = importr("mixOmics")
 
-
-def _load_nutrimouse():
-    return mixomics.__rdata__.fetch("nutrimouse")["nutrimouse"]
-
-
-def _nutrimouse_table(block):
-    data_frame = base.as_data_frame(_load_nutrimouse().rx2(block))
-    with localconverter(default_converter + pandas2ri.converter):
-        table = conversion.get_conversion().rpy2py(data_frame)
-    table.index = pd.Index(table.index.astype(str), name="sample-id")
-    return Artifact.import_data(FeatureTable[Unconstrained], table)
+# Drop the last two mice in dataset order from each of lin, ref, and sun.
+# With eight mice per diet, the scaled diet indicators have tied leading
+# singular values. Numerical differences between macOS and Linux can then
+# lead DIABLO to start from different singular vectors and fit different models.
+# The resulting counts (8, 8, 6, 6, 6) and the five stratified folds used in
+# every example give a unique leading singular value in the full dataset and
+# in every possible training split.
+_NUTRIMOUSE_EXCLUDED_IDS = ["27", "33", "34", "37", "39", "40"]
 
 
 def nutrimouse_tables_factory():
-    return ResultCollection(
-        {"gene": _nutrimouse_table("gene"), "lipid": _nutrimouse_table("lipid")}
+    data = mixomics.__rdata__.fetch("nutrimouse")["nutrimouse"]
+    sample_ids = pd.Index(base.rownames(data.rx2("gene"))).drop(
+        _NUTRIMOUSE_EXCLUDED_IDS
     )
+    tables = {}
+    for block in ("gene", "lipid"):
+        data_frame = base.as_data_frame(data.rx2(block))
+        with localconverter(default_converter + pandas2ri.converter):
+            table = conversion.get_conversion().rpy2py(data_frame)
+        table.index = pd.Index(table.index.astype(str), name="sample-id")
+        tables[block] = Artifact.import_data(
+            FeatureTable[Unconstrained], table.loc[sample_ids]
+        )
+    return ResultCollection(tables)
 
 
 def nutrimouse_metadata_factory():
-    data = _load_nutrimouse()
+    data = mixomics.__rdata__.fetch("nutrimouse")["nutrimouse"]
     sample_ids = list(base.rownames(data.rx2("gene")))
     diets = list(base.as_character(data.rx2("diet")))
-    return Metadata(
-        pd.DataFrame({"diet": diets}, index=pd.Index(sample_ids, name="sample-id"))
+    metadata = pd.DataFrame(
+        {"diet": diets}, index=pd.Index(sample_ids, name="sample-id")
     )
+    return Metadata(metadata.drop(index=_NUTRIMOUSE_EXCLUDED_IDS))
 
 
 def nutrimouse_tuned_ncomp_factory():
@@ -64,12 +73,13 @@ def nutrimouse_association_matrix_factory():
 
 def select_features_block_splsda_nutrimouse(use):
     use.comment(
-        "Load the nutrimouse dataset bundled with mixOmics: 40 mice, 120 "
-        "gene-expression features, and 21 lipid features. The small grid and three "
-        "repeats keep this demonstration short; use more repeats for a thorough "
-        "analysis. Uses an illustrative prebuilt component-selection artifact whose "
-        "weighted BER choice is two components, and a gene/lipid association "
-        "matrix with integration weight 0.9."
+        "Use the mixOmics Nutrimouse gene and lipid blocks for 34 mice with diet "
+        "group sizes of 8, 8, 6, 6, and 6. Tune feature counts using five repeats "
+        "of five-fold cross-validation and a gene/lipid association weight of 0.9. "
+        "Test 5, 10, and 15 genes and 10 and 15 lipids. "
+        "An illustrative prebuilt component-selection artifact supplies two "
+        "components for weighted BER. The numbers of folds and repeats are kept "
+        "low for illustration. Increase both for a real analysis."
     )
     use.comment("DOI: https://doi.org/10.1002/hep.21510")
     tables = use.init_artifact_collection(
@@ -88,14 +98,12 @@ def select_features_block_splsda_nutrimouse(use):
         use.UsageInputs(
             tables=tables,
             y=diet,
-            keepx={"gene": "5,10,15", "lipid": "5,10,15"},
+            keepx={"gene": "5,10,15", "lipid": "10,15"},
             tuned_ncomp=tuned_ncomp,
             design_matrix=design_matrix,
-            folds=3,
-            nrepeat=3,
-            measure="BER",
+            folds=5,
+            nrepeat=5,
             seed=42,
-            threads=2,
         ),
         use.UsageOutputNames(
             feature_selection="feature_selection_nutrimouse",
@@ -107,13 +115,12 @@ def select_features_block_splsda_nutrimouse(use):
 def tune_components_block_splsda_nutrimouse(use):
     use.comment(
         "Use gene expression and lipid measurements from the mixOmics Nutrimouse "
-        "dataset to classify 40 mice by diet. Evaluate up to two components "
-        "using three repeats of three-fold cross-validation and a gene/lipid "
-        "association weight of 0.9. The report shows weighted- and majority-vote "
-        "error rates and the selected component counts."
-        "This example uses few folds and repeats to keep runtime short. For a real "
-        "analysis, use more repeats and increase the number of folds For more "
-        "information, consult the mixOmics documentation."
+        "dataset to classify 34 mice by diet, with group sizes of 8, 8, 6, 6, "
+        "and 6. Evaluate up to two components using five repeats of five-fold "
+        "cross-validation and a gene/lipid association weight of 0.9. The report "
+        "shows weighted- and majority-vote error rates and the selected "
+        "component counts. The numbers of folds and repeats are kept low for "
+        "illustration. Increase both for a real analysis."
     )
     use.comment("DOI: https://doi.org/10.1002/hep.21510")
     tables = use.init_artifact_collection(
@@ -131,11 +138,9 @@ def tune_components_block_splsda_nutrimouse(use):
             y=diet,
             design_matrix=design_matrix,
             ncomp=2,
-            validation="Mfold",
-            folds=3,
-            nrepeat=3,
+            folds=5,
+            nrepeat=5,
             seed=42,
-            threads=1,
         ),
         use.UsageOutputNames(
             tune_components="tuned_components_nutrimouse",
