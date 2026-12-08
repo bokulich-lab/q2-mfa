@@ -103,9 +103,7 @@ def select_features_block_splsda_nutrimouse(use):
             design_matrix=design_matrix,
             folds=5,
             nrepeat=5,
-            measure="BER",
             seed=42,
-            threads=2,
         ),
         use.UsageOutputNames(
             feature_selection="feature_selection_nutrimouse",
@@ -140,11 +138,9 @@ def tune_components_block_splsda_nutrimouse(use):
             y=diet,
             design_matrix=design_matrix,
             ncomp=2,
-            validation="Mfold",
             folds=5,
             nrepeat=5,
             seed=42,
-            threads=1,
         ),
         use.UsageOutputNames(
             tune_components="tuned_components_nutrimouse",
