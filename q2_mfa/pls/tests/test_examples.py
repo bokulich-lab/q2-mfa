@@ -200,7 +200,9 @@ class TestUsageExamples(TestPluginBase):
         )
 
     def test_fit_block_splsda_nutrimouse(self):
-        """Compares the filtered Nutrimouse fit with R fixtures and checks the report."""
+        """
+        Compares the filtered Nutrimouse fit with R fixtures and checks the report.
+        """
         use = ExecutionUsage()
         action = self.plugin.pipelines["fit_block_splsda"]
         action.examples["nutrimouse"](use)
