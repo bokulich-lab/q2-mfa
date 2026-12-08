@@ -78,7 +78,8 @@ def select_features_block_splsda_nutrimouse(use):
         "of five-fold cross-validation and a gene/lipid association weight of 0.9. "
         "Test 5, 10, and 15 genes and 10 and 15 lipids. "
         "An illustrative prebuilt component-selection artifact supplies two "
-        "components for weighted BER."
+        "components for weighted BER. The numbers of folds and repeats are kept "
+        "low for illustration. Increase both for a real analysis."
     )
     use.comment("DOI: https://doi.org/10.1002/hep.21510")
     tables = use.init_artifact_collection(
@@ -120,7 +121,8 @@ def tune_components_block_splsda_nutrimouse(use):
         "and 6. Evaluate up to two components using five repeats of five-fold "
         "cross-validation and a gene/lipid association weight of 0.9. The report "
         "shows weighted- and majority-vote error rates and the selected "
-        "component counts."
+        "component counts. The numbers of folds and repeats are kept low for "
+        "illustration. Increase both for a real analysis."
     )
     use.comment("DOI: https://doi.org/10.1002/hep.21510")
     tables = use.init_artifact_collection(
