@@ -1,0 +1,55 @@
+# Reference values generated independently in R with mixOmics 6.34.0.
+# Data: filtered nutrimouse dataset bundled with mixOmics; outcome: diet.
+# Dropped the last two mice in each of lin, ref, and sun in dataset order
+# (sample IDs 37, 39, 27, 33, 34, 40) from both blocks and the diet labels.
+# Retained 34 mice: coc = 8, fish = 8, lin = 6, ref = 6, sun = 6.
+# Model: ncomp = 2; keepX = list(gene = c(5, 5), lipid = c(9, 5)).
+# Design: gene-lipid = lipid-gene = 0.9; diagonal = 0; links to Y = 1.
+# scale = TRUE; tol = 1e-6; max.iter = 100; near.zero.var = FALSE.
+# Seed: 1. perf: Mfold, folds = 5, nrepeat = 5, dist = all, auc = TRUE.
+# perf: signif.threshold = 0.01; BiocParallel::SerialParam().
+# Source: perf$WeightedVote.error.rate and .error.rate.sd
+# Reshaped only in R to fit output columns, with one-based row IDs.
+id	distance	class	component	mean	sd
+1	max.dist	coc	1	0	0
+2	max.dist	coc	2	0	0
+3	max.dist	fish	1	0.225	0.223606797749979
+4	max.dist	fish	2	0.025	0.0559016994374947
+5	max.dist	lin	1	1	0
+6	max.dist	lin	2	0.966666666666667	0.074535599249993
+7	max.dist	ref	1	1	0
+8	max.dist	ref	2	1	0
+9	max.dist	sun	1	0.8	0.139443337755679
+10	max.dist	sun	2	0	0
+11	max.dist	Overall.ER	1	0.547058823529412	0.0335345713264452
+12	max.dist	Overall.ER	2	0.352941176470588	0
+13	max.dist	Overall.BER	1	0.605	0.0247206616236522
+14	max.dist	Overall.BER	2	0.398333333333333	0.00372677996249966
+15	centroids.dist	coc	1	0.2	0.0684653196881458
+16	centroids.dist	coc	2	0.1	0.104582503316759
+17	centroids.dist	fish	1	0.7	0.209165006633519
+18	centroids.dist	fish	2	0.5	0.197642353760524
+19	centroids.dist	lin	1	0.6	0.0912870929175277
+20	centroids.dist	lin	2	0.533333333333333	0.074535599249993
+21	centroids.dist	ref	1	0.666666666666667	0.117851130197758
+22	centroids.dist	ref	2	0.166666666666667	0.117851130197758
+23	centroids.dist	sun	1	0.466666666666667	0.247206616236522
+24	centroids.dist	sun	2	0.1	0.0912870929175277
+25	centroids.dist	Overall.ER	1	0.517647058823529	0.0847344722993408
+26	centroids.dist	Overall.ER	2	0.282352941176471	0.0446051496708915
+27	centroids.dist	Overall.BER	1	0.526666666666667	0.0815219806759707
+28	centroids.dist	Overall.BER	2	0.28	0.0397911212877111
+29	mahalanobis.dist	coc	1	0.2	0.0684653196881458
+30	mahalanobis.dist	coc	2	0.025	0.0559016994374947
+31	mahalanobis.dist	fish	1	0.7	0.209165006633519
+32	mahalanobis.dist	fish	2	0.425	0.227073776557312
+33	mahalanobis.dist	lin	1	0.6	0.0912870929175277
+34	mahalanobis.dist	lin	2	0.4	0.0912870929175277
+35	mahalanobis.dist	ref	1	0.666666666666667	0.117851130197758
+36	mahalanobis.dist	ref	2	0.3	0.182574185835055
+37	mahalanobis.dist	sun	1	0.466666666666667	0.247206616236522
+38	mahalanobis.dist	sun	2	0.1	0.0912870929175277
+39	mahalanobis.dist	Overall.ER	1	0.517647058823529	0.0847344722993408
+40	mahalanobis.dist	Overall.ER	2	0.247058823529412	0.0263066820882328
+41	mahalanobis.dist	Overall.BER	1	0.526666666666667	0.0815219806759707
+42	mahalanobis.dist	Overall.BER	2	0.25	0.0276385399196283

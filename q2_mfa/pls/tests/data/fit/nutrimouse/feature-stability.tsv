@@ -1,0 +1,61 @@
+# Reference values generated independently in R with mixOmics 6.34.0.
+# Data: filtered nutrimouse dataset bundled with mixOmics; outcome: diet.
+# Dropped the last two mice in each of lin, ref, and sun in dataset order
+# (sample IDs 37, 39, 27, 33, 34, 40) from both blocks and the diet labels.
+# Retained 34 mice: coc = 8, fish = 8, lin = 6, ref = 6, sun = 6.
+# Model: ncomp = 2; keepX = list(gene = c(5, 5), lipid = c(9, 5)).
+# Design: gene-lipid = lipid-gene = 0.9; diagonal = 0; links to Y = 1.
+# scale = TRUE; tol = 1e-6; max.iter = 100; near.zero.var = FALSE.
+# Seed: 1. perf: Mfold, folds = 5, nrepeat = 5, dist = all, auc = TRUE.
+# perf: signif.threshold = 0.01; BiocParallel::SerialParam().
+# Source: perf$features$stable: summed frequencies / all 5 repeats, including omitted repeats as zero
+# Reshaped only in R to fit output columns, with one-based row IDs.
+id	feature	block	comp1	comp2
+1	ACAT2	gene	0.04	0
+2	ACC2	gene	0.48	0.16
+3	C14.0	lipid	0.88	0.24
+4	C16.0	lipid	0.16	0.2
+5	C16.1n.7	lipid	0.96	0.16
+6	C16.1n.9	lipid	0.72	0.08
+7	C18.0	lipid	0.72	0
+8	C18.1n.7	lipid	0.84	0.24
+9	C18.1n.9	lipid	0.76	0.2
+10	C18.2n.6	lipid	0.48	0.16
+11	C18.3n.6	lipid	0.08	0
+12	C20.2n.6	lipid	0.28	0.76
+13	C20.3n.6	lipid	0.12	0.24
+14	C20.3n.9	lipid	0.68	0
+15	C20.4n.6	lipid	0.2	0.6
+16	C20.5n.3	lipid	0.56	0.04
+17	C22.4n.6	lipid	0.24	0.76
+18	C22.5n.3	lipid	0.32	0.2
+19	C22.5n.6	lipid	0.24	0.76
+20	C22.6n.3	lipid	0.76	0.36
+21	CIDEA	gene	0	0.36
+22	CYP2c29	gene	0.04	0.6
+23	CYP3A11	gene	0.28	0.28
+24	CYP4A14	gene	0	0.04
+25	FAT	gene	0.4	0
+26	G6Pase	gene	0.12	0.84
+27	GSTa	gene	0.16	0.16
+28	GSTmu	gene	0	0.04
+29	GSTpi2	gene	0.72	0.24
+30	HMGCoAred	gene	0.08	0
+31	HPNCL	gene	0.2	0.24
+32	IL.2	gene	0	0.08
+33	LPK	gene	0.04	0
+34	Lpin	gene	0.2	0.48
+35	Lpin1	gene	0.08	0.08
+36	Lpin2	gene	0.2	0.2
+37	MCAD	gene	0.04	0.04
+38	Ntcp	gene	0.44	0.16
+39	PDK4	gene	0	0.04
+40	PLTP	gene	0.2	0.08
+41	PPARd	gene	0	0.08
+42	S14	gene	0.12	0.04
+43	SPI1.1	gene	0.24	0
+44	SR.BI	gene	0.68	0.12
+45	THB	gene	0.04	0.08
+46	UCP2	gene	0.04	0
+47	Waf1	gene	0	0.24
+48	apoC3	gene	0.16	0.32
